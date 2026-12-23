@@ -1,0 +1,71 @@
+record(bi, "$(P)CONNECTED") {
+    field(DESC, "PICOSCALE Connection")
+    field(DTYP, "asynInt32")
+    field(INP,  "@asyn($(PORT) 0)PS_CONNECTED")
+    field(ZNAM, "Disconnected")
+    field(ONAM, "Connected")
+    field(ZSV,  "MAJOR")
+    field(SCAN, "I/O Intr")
+    field(PINI, "YES")
+}
+
+record(bi, "$(P)LASER_STABLE") {
+    field(DESC, "PICOSCALE Laser Stable")
+    field(DTYP, "asynInt32")
+    field(INP,  "@asyn($(PORT) 0)PS_LASER_STABLE")
+    field(ZNAM, "Unstable")
+    field(ONAM, "Stable")
+    field(ZSV,  "MINOR")
+    field(SCAN, "I/O Intr")
+    field(PINI, "YES")
+}
+
+record(stringin, "$(P)SERIAL_NUMBER") {
+    field(DESC, "PICOSCALE Serial Number")
+    field(DTYP, "asynOctetRead")
+    field(INP,  "@asyn($(PORT) 0)PS_SERIAL_NUMBER")
+    field(SCAN, "I/O Intr")
+    field(PINI, "YES")
+}
+
+record(stringin, "$(P)FIRMWARE_VER") {
+    field(DESC, "PICOSCALE Firmware Ver")
+    field(DTYP, "asynOctetRead")
+    field(INP,  "@asyn($(PORT) 0)PS_FIRMWARE_VER")
+    field(SCAN, "I/O Intr")
+    field(PINI, "YES")
+}
+
+record(ao, "$(P)POLL_PERIOD_MS") {
+    field(DESC, "Idle Scalar Poll Period")
+    field(DTYP, "asynFloat64")
+    field(OUT,  "@asyn($(PORT) 0)PS_POLL_PERIOD_MS")
+    field(EGU,  "ms")
+    field(PREC, "1")
+    field(DRVL, "2.0")
+    field(DRVH, "10000.0")
+    field(LOPR, "2.0")
+    field(HOPR, "1000.0")
+    field(VAL,  "20.0")
+    field(PINI, "YES")
+    info(asyn:READBACK, "1")
+}
+
+record(ai, "$(P)POLL_TIME_MS") {
+    field(DESC, "3-Ch Poll Roundtrip")
+    field(DTYP, "asynFloat64")
+    field(INP,  "@asyn($(PORT) 0)PS_POLL_TIME_MS")
+    field(EGU,  "ms")
+    field(PREC, "3")
+    field(SCAN, "I/O Intr")
+}
+
+record(waveform, "$(P)LAST_ERROR") {
+    field(DESC, "Last Driver Error")
+    field(DTYP, "asynOctetRead")
+    field(INP,  "@asyn($(PORT) 0)PS_LAST_ERROR")
+    field(FTVL, "CHAR")
+    field(NELM, "256")
+    field(SCAN, "I/O Intr")
+    field(PINI, "YES")
+}

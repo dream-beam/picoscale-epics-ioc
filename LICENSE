@@ -1,5 +1,6 @@
 This software is distributed under the following ISC license:
 
+ Copyright © 2026 Lawrence Berkeley National Laboratory (ALS Photon Science Development)
  Copyright © 2018 BRAZILIAN SYNCHROTRON LIGHT SOURCE <sol@lnls.br>
 
  Permission to use, copy, modify, and/or distribute this software for any
@@ -13,3 +14,8 @@ This software is distributed under the following ISC license:
  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION
  OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN
  CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+Note on Vendor Files:
+ Header files and shared libraries under vendor/ and documentation under docs/
+ are provided by SmarAct GmbH / FTDI for operating SmarAct PICOSCALE hardware
+ and remain subject to their respective vendor copyrights and EULAs.

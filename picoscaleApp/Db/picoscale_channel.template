@@ -1,0 +1,148 @@
+# Live single-position PVs (updated both when idle and during >10-300 kHz streaming)
+record(ai, "$(P)CH$(CH):POS") {
+    field(DESC, "Channel $(CH) Position (um)")
+    field(DTYP, "asynFloat64")
+    field(INP,  "@asyn($(PORT) $(ADDR))PS_CH_POS_UM")
+    field(EGU,  "um")
+    field(PREC, "6")
+    field(SCAN, "I/O Intr")
+    field(PINI, "YES")
+}
+
+record(ai, "$(P)CH$(CH):POS_UM") {
+    field(DESC, "Channel $(CH) Position (um)")
+    field(DTYP, "asynFloat64")
+    field(INP,  "@asyn($(PORT) $(ADDR))PS_CH_POS_UM")
+    field(EGU,  "um")
+    field(PREC, "6")
+    field(SCAN, "I/O Intr")
+    field(PINI, "YES")
+}
+
+record(ai, "$(P)CH$(CH):POS_MM") {
+    field(DESC, "Channel $(CH) Position (mm)")
+    field(DTYP, "asynFloat64")
+    field(INP,  "@asyn($(PORT) $(ADDR))PS_CH_POS_MM")
+    field(EGU,  "mm")
+    field(PREC, "9")
+    field(SCAN, "I/O Intr")
+    field(PINI, "YES")
+}
+
+record(ai, "$(P)CH$(CH):POS_M") {
+    field(DESC, "Channel $(CH) Position (m)")
+    field(DTYP, "asynFloat64")
+    field(INP,  "@asyn($(PORT) $(ADDR))PS_CH_POS_M")
+    field(EGU,  "m")
+    field(PREC, "12")
+    field(SCAN, "I/O Intr")
+    field(PINI, "YES")
+}
+
+record(int64in, "$(P)CH$(CH):POS_PM") {
+    field(DESC, "Channel $(CH) 64b Pos (pm)")
+    field(DTYP, "asynInt64")
+    field(INP,  "@asyn($(PORT) $(ADDR))PS_CH_POS_PM")
+    field(EGU,  "pm")
+    field(SCAN, "I/O Intr")
+    field(PINI, "YES")
+}
+
+record(bi, "$(P)CH$(CH):ENABLED") {
+    field(DESC, "Channel $(CH) Enabled")
+    field(DTYP, "asynInt32")
+    field(INP,  "@asyn($(PORT) $(ADDR))PS_CH_ENABLED")
+    field(ZNAM, "Disabled")
+    field(ONAM, "Enabled")
+    field(SCAN, "I/O Intr")
+    field(PINI, "YES")
+}
+
+record(bi, "$(P)CH$(CH):VALID") {
+    field(DESC, "Channel $(CH) Signal Valid")
+    field(DTYP, "asynInt32")
+    field(INP,  "@asyn($(PORT) $(ADDR))PS_CH_VALID")
+    field(ZNAM, "Invalid")
+    field(ONAM, "Valid")
+    field(SCAN, "I/O Intr")
+    field(PINI, "YES")
+}
+
+# Per-burst high-speed stream statistics (um)
+record(ai, "$(P)CH$(CH):MEAN") {
+    field(DESC, "Ch $(CH) Burst Mean (um)")
+    field(DTYP, "asynFloat64")
+    field(INP,  "@asyn($(PORT) $(ADDR))PS_CH_MEAN_UM")
+    field(EGU,  "um")
+    field(PREC, "6")
+    field(SCAN, "I/O Intr")
+}
+
+record(ai, "$(P)CH$(CH):STD") {
+    field(DESC, "Ch $(CH) Burst StdDev (um)")
+    field(DTYP, "asynFloat64")
+    field(INP,  "@asyn($(PORT) $(ADDR))PS_CH_STD_UM")
+    field(EGU,  "um")
+    field(PREC, "6")
+    field(SCAN, "I/O Intr")
+}
+
+record(ai, "$(P)CH$(CH):MIN") {
+    field(DESC, "Ch $(CH) Burst Min (um)")
+    field(DTYP, "asynFloat64")
+    field(INP,  "@asyn($(PORT) $(ADDR))PS_CH_MIN_UM")
+    field(EGU,  "um")
+    field(PREC, "6")
+    field(SCAN, "I/O Intr")
+}
+
+record(ai, "$(P)CH$(CH):MAX") {
+    field(DESC, "Ch $(CH) Burst Max (um)")
+    field(DTYP, "asynFloat64")
+    field(INP,  "@asyn($(PORT) $(ADDR))PS_CH_MAX_UM")
+    field(EGU,  "um")
+    field(PREC, "6")
+    field(SCAN, "I/O Intr")
+}
+
+record(ai, "$(P)CH$(CH):PK2PK") {
+    field(DESC, "Ch $(CH) Peak-to-Peak (um)")
+    field(DTYP, "asynFloat64")
+    field(INP,  "@asyn($(PORT) $(ADDR))PS_CH_PK2PK_UM")
+    field(EGU,  "um")
+    field(PREC, "6")
+    field(SCAN, "I/O Intr")
+}
+
+# High-speed full-burst & live-chunk waveforms
+record(waveform, "$(P)CH$(CH):WAVEFORM") {
+    field(DESC, "Ch $(CH) Burst Waveform (um)")
+    field(DTYP, "asynFloat64ArrayIn")
+    field(INP,  "@asyn($(PORT) $(ADDR))PS_CH_WAVEFORM_UM")
+    field(FTVL, "DOUBLE")
+    field(NELM, "$(NELM=1000000)")
+    field(EGU,  "um")
+    field(PREC, "6")
+    field(SCAN, "I/O Intr")
+}
+
+record(waveform, "$(P)CH$(CH):WAVEFORM_PM") {
+    field(DESC, "Ch $(CH) 64b Waveform (pm)")
+    field(DTYP, "asynInt64ArrayIn")
+    field(INP,  "@asyn($(PORT) $(ADDR))PS_CH_WAVEFORM_PM")
+    field(FTVL, "INT64")
+    field(NELM, "$(NELM=1000000)")
+    field(EGU,  "pm")
+    field(SCAN, "I/O Intr")
+}
+
+record(waveform, "$(P)CH$(CH):CHUNK") {
+    field(DESC, "Ch $(CH) Live Stream Chunk")
+    field(DTYP, "asynFloat64ArrayIn")
+    field(INP,  "@asyn($(PORT) $(ADDR))PS_CH_CHUNK_UM")
+    field(FTVL, "DOUBLE")
+    field(NELM, "65536")
+    field(EGU,  "um")
+    field(PREC, "6")
+    field(SCAN, "I/O Intr")
+}

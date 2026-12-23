@@ -1,29 +1,33 @@
-# CONFIG - Load build configuration data
-#
-# Do not make changes to this file!
+# SPDX-FileCopyrightText: 1997 Argonne National Laboratory
+# SPDX-License-Identifier: EPICS
 
-# Allow user to override where the build rules come from
 RULES = $(EPICS_BASE)
 
-# RELEASE files point to other application tops
 include $(TOP)/configure/RELEASE
 -include $(TOP)/configure/RELEASE.$(EPICS_HOST_ARCH).Common
+
 ifdef T_A
--include $(TOP)/configure/RELEASE.Common.$(T_A)
--include $(TOP)/configure/RELEASE.$(EPICS_HOST_ARCH).$(T_A)
+  -include $(TOP)/configure/RELEASE.Common.$(T_A)
+  -include $(TOP)/configure/RELEASE.$(EPICS_HOST_ARCH).$(T_A)
+endif
+
+ifneq (file,$(origin EPICS_BASE))
+  $(error EPICS_BASE must be set in configure/RELEASE or configure/RELEASE.local — run ./install.sh first)
+else
+  ifeq ($(wildcard $(EPICS_BASE)/configure/CONFIG_BASE),)
+    $(error EPICS_BASE ($(EPICS_BASE)) does not point to a valid EPICS Base installation — run ./install.sh)
+  endif
 endif
 
 CONFIG = $(RULES)/configure
 include $(CONFIG)/CONFIG
 
-# Override the Base definition:
 INSTALL_LOCATION = $(TOP)
 
-# CONFIG_SITE files contain other build configuration settings
 include $(TOP)/configure/CONFIG_SITE
 -include $(TOP)/configure/CONFIG_SITE.$(EPICS_HOST_ARCH).Common
-ifdef T_A
- -include $(TOP)/configure/CONFIG_SITE.Common.$(T_A)
- -include $(TOP)/configure/CONFIG_SITE.$(EPICS_HOST_ARCH).$(T_A)
-endif
 
+ifdef T_A
+  -include $(TOP)/configure/CONFIG_SITE.Common.$(T_A)
+  -include $(TOP)/configure/CONFIG_SITE.$(EPICS_HOST_ARCH).$(T_A)
+endif

@@ -1,0 +1,265 @@
+# ==============================================================================
+# High-Speed (>10 kHz - 312.5+ kHz) Async Streaming & HDF5 Writer Records
+# ==============================================================================
+
+record(busy, "$(P)STREAM:ACQUIRE") {
+    field(DESC, "Start/Stop Async Stream")
+    field(DTYP, "asynInt32")
+    field(OUT,  "@asyn($(PORT) 0)PS_STREAM_ACQUIRE")
+    field(ZNAM, "Done")
+    field(ONAM, "Acquire")
+    field(VAL,  "0")
+}
+
+record(bi, "$(P)STREAM:ACQUIRE_RBV") {
+    field(DESC, "Stream Active Readback")
+    field(DTYP, "asynInt32")
+    field(INP,  "@asyn($(PORT) 0)PS_STREAM_ACQUIRE")
+    field(ZNAM, "Done")
+    field(ONAM, "Acquiring")
+    field(OSV,  "MINOR")
+    field(SCAN, "I/O Intr")
+    field(PINI, "YES")
+}
+
+record(mbbi, "$(P)STREAM:STATE_RBV") {
+    field(DESC, "Stream Engine State")
+    field(DTYP, "asynInt32")
+    field(INP,  "@asyn($(PORT) 0)PS_STREAM_STATE")
+    field(ZRVL, "0")
+    field(ZRST, "Idle")
+    field(ONVL, "1")
+    field(ONST, "Armed")
+    field(TWVL, "2")
+    field(TWST, "Acquiring")
+    field(THVL, "3")
+    field(THST, "Stopping")
+    field(FRVL, "4")
+    field(FRST, "Error")
+    field(FRSV, "MAJOR")
+    field(SCAN, "I/O Intr")
+    field(PINI, "YES")
+}
+
+record(mbbo, "$(P)STREAM:MODE") {
+    field(DESC, "Finite Burst vs Continuous")
+    field(DTYP, "asynInt32")
+    field(OUT,  "@asyn($(PORT) 0)PS_STREAM_MODE")
+    field(ZRVL, "0")
+    field(ZRST, "Finite")
+    field(ONVL, "1")
+    field(ONST, "Continuous")
+    field(VAL,  "0")
+    field(PINI, "YES")
+    info(asyn:READBACK, "1")
+}
+
+record(mbbo, "$(P)STREAM:TRIG_MODE") {
+    field(DESC, "Stream Trigger Source")
+    field(DTYP, "asynInt32")
+    field(OUT,  "@asyn($(PORT) 0)PS_STREAM_TRIG_MODE")
+    field(ZRVL, "0")
+    field(ZRST, "Internal")
+    field(ONVL, "1")
+    field(ONST, "External")
+    field(VAL,  "0")
+    field(PINI, "YES")
+    info(asyn:READBACK, "1")
+}
+
+record(ao, "$(P)STREAM:RATE_HZ") {
+    field(DESC, "Target Sample Rate (Hz)")
+    field(DTYP, "asynFloat64")
+    field(OUT,  "@asyn($(PORT) 0)PS_STREAM_RATE_HZ")
+    field(EGU,  "Hz")
+    field(PREC, "2")
+    field(DRVL, "1.0")
+    field(DRVH, "10000000.0")
+    field(VAL,  "39062.5")
+    field(PINI, "YES")
+    info(asyn:READBACK, "1")
+}
+
+record(ai, "$(P)STREAM:RATE_RBV") {
+    field(DESC, "Actual FPGA Sample Rate")
+    field(DTYP, "asynFloat64")
+    field(INP,  "@asyn($(PORT) 0)PS_STREAM_RATE_RBV")
+    field(EGU,  "Hz")
+    field(PREC, "2")
+    field(SCAN, "I/O Intr")
+    field(PINI, "YES")
+}
+
+record(ao, "$(P)STREAM:FILTER_HZ") {
+    field(DESC, "Filter Rate (0=Auto)")
+    field(DTYP, "asynFloat64")
+    field(OUT,  "@asyn($(PORT) 0)PS_STREAM_FILTER_HZ")
+    field(EGU,  "Hz")
+    field(PREC, "2")
+    field(DRVL, "0.0")
+    field(DRVH, "10000000.0")
+    field(VAL,  "0.0")
+    field(PINI, "YES")
+    info(asyn:READBACK, "1")
+}
+
+record(ai, "$(P)STREAM:FILTER_RBV") {
+    field(DESC, "Actual Filter Rate")
+    field(DTYP, "asynFloat64")
+    field(INP,  "@asyn($(PORT) 0)PS_STREAM_FILTER_RBV")
+    field(EGU,  "Hz")
+    field(PREC, "2")
+    field(SCAN, "I/O Intr")
+    field(PINI, "YES")
+}
+
+record(longout, "$(P)STREAM:NUM_SAMPLES") {
+    field(DESC, "Target Samples per Burst")
+    field(DTYP, "asynInt32")
+    field(OUT,  "@asyn($(PORT) 0)PS_STREAM_NUM_SAMPLES")
+    field(DRVL, "1")
+    field(DRVH, "2000000000")
+    field(VAL,  "40000")
+    field(PINI, "YES")
+    info(asyn:READBACK, "1")
+}
+
+record(longin, "$(P)STREAM:NUM_SAMPLES_RBV") {
+    field(DESC, "Target Samples Readback")
+    field(DTYP, "asynInt32")
+    field(INP,  "@asyn($(PORT) 0)PS_STREAM_NUM_SAMPLES")
+    field(SCAN, "I/O Intr")
+    field(PINI, "YES")
+}
+
+record(longout, "$(P)STREAM:CHUNK_SIZE") {
+    field(DESC, "Frames per Stream Chunk")
+    field(DTYP, "asynInt32")
+    field(OUT,  "@asyn($(PORT) 0)PS_STREAM_CHUNK_SIZE")
+    field(DRVL, "32")
+    field(DRVH, "65536")
+    field(VAL,  "2000")
+    field(PINI, "YES")
+    info(asyn:READBACK, "1")
+}
+
+record(int64in, "$(P)STREAM:SAMPLES_ACQUIRED") {
+    field(DESC, "Samples Acquired in Run")
+    field(DTYP, "asynInt64")
+    field(INP,  "@asyn($(PORT) 0)PS_STREAM_SAMPLES_ACQ")
+    field(SCAN, "I/O Intr")
+    field(PINI, "YES")
+}
+
+record(int64in, "$(P)STREAM:CHUNK_COUNTER") {
+    field(DESC, "Stream Chunks Received")
+    field(DTYP, "asynInt64")
+    field(INP,  "@asyn($(PORT) 0)PS_STREAM_CHUNK_COUNT")
+    field(SCAN, "I/O Intr")
+    field(PINI, "YES")
+}
+
+record(ai, "$(P)STREAM:ELAPSED_S") {
+    field(DESC, "Burst Elapsed Time (s)")
+    field(DTYP, "asynFloat64")
+    field(INP,  "@asyn($(PORT) 0)PS_STREAM_ELAPSED_S")
+    field(EGU,  "s")
+    field(PREC, "4")
+    field(SCAN, "I/O Intr")
+}
+
+record(ai, "$(P)STREAM:EFFECTIVE_RATE_HZ") {
+    field(DESC, "Measured Throughput (Hz)")
+    field(DTYP, "asynFloat64")
+    field(INP,  "@asyn($(PORT) 0)PS_STREAM_EFF_RATE_HZ")
+    field(EGU,  "Hz")
+    field(PREC, "1")
+    field(SCAN, "I/O Intr")
+}
+
+record(longin, "$(P)STREAM:INCOMPLETE_BUFFERS") {
+    field(DESC, "Dropped/Incomplete Buffers")
+    field(DTYP, "asynInt32")
+    field(INP,  "@asyn($(PORT) 0)PS_STREAM_INCOMPLETE")
+    field(HIHI, "1")
+    field(HHSV, "MAJOR")
+    field(SCAN, "I/O Intr")
+    field(PINI, "YES")
+}
+
+record(waveform, "$(P)STREAM:TIME_ARRAY") {
+    field(DESC, "Burst Sample Timestamps (s)")
+    field(DTYP, "asynFloat64ArrayIn")
+    field(INP,  "@asyn($(PORT) 0)PS_STREAM_TIME_ARRAY")
+    field(FTVL, "DOUBLE")
+    field(NELM, "$(NELM=1000000)")
+    field(EGU,  "s")
+    field(PREC, "6")
+    field(SCAN, "I/O Intr")
+}
+
+# Built-in C++ HDF5 High-Speed Stream Writer
+record(bo, "$(P)HDF5:ENABLE") {
+    field(DESC, "Stream Directly to HDF5")
+    field(DTYP, "asynInt32")
+    field(OUT,  "@asyn($(PORT) 0)PS_HDF5_ENABLE")
+    field(ZNAM, "Disable")
+    field(ONAM, "Enable")
+    field(VAL,  "0")
+    field(PINI, "YES")
+    info(asyn:READBACK, "1")
+}
+
+record(waveform, "$(P)HDF5:FILE_PATH") {
+    field(DESC, "HDF5 Output Directory")
+    field(DTYP, "asynOctetWrite")
+    field(INP,  "@asyn($(PORT) 0)PS_HDF5_FILE_PATH")
+    field(FTVL, "CHAR")
+    field(NELM, "256")
+}
+
+record(waveform, "$(P)HDF5:FILE_NAME") {
+    field(DESC, "HDF5 Base Filename")
+    field(DTYP, "asynOctetWrite")
+    field(INP,  "@asyn($(PORT) 0)PS_HDF5_FILE_NAME")
+    field(FTVL, "CHAR")
+    field(NELM, "256")
+}
+
+record(longout, "$(P)HDF5:FILE_NUMBER") {
+    field(DESC, "HDF5 File Sequence Number")
+    field(DTYP, "asynInt32")
+    field(OUT,  "@asyn($(PORT) 0)PS_HDF5_FILE_NUMBER")
+    field(VAL,  "1")
+    field(PINI, "YES")
+    info(asyn:READBACK, "1")
+}
+
+record(bo, "$(P)HDF5:AUTO_INCREMENT") {
+    field(DESC, "Auto-Increment File Number")
+    field(DTYP, "asynInt32")
+    field(OUT,  "@asyn($(PORT) 0)PS_HDF5_AUTO_INC")
+    field(ZNAM, "No")
+    field(ONAM, "Yes")
+    field(VAL,  "1")
+    field(PINI, "YES")
+    info(asyn:READBACK, "1")
+}
+
+record(waveform, "$(P)HDF5:FULL_FILE_NAME_RBV") {
+    field(DESC, "Last Written HDF5 Path")
+    field(DTYP, "asynOctetRead")
+    field(INP,  "@asyn($(PORT) 0)PS_HDF5_FULL_NAME")
+    field(FTVL, "CHAR")
+    field(NELM, "512")
+    field(SCAN, "I/O Intr")
+    field(PINI, "YES")
+}
+
+record(int64in, "$(P)HDF5:CAPTURED_SAMPLES") {
+    field(DESC, "Samples Written to HDF5")
+    field(DTYP, "asynInt64")
+    field(INP,  "@asyn($(PORT) 0)PS_HDF5_CAPTURED")
+    field(SCAN, "I/O Intr")
+    field(PINI, "YES")
+}

@@ -1,6 +1,4 @@
 TOP = ..
 include $(TOP)/configure/CONFIG
-DIRS += $(wildcard *ioc*)
-DIRS += $(wildcard as*)
-include $(CONFIG)/RULES_DIRS
-
+DIRS += iocpicoscale
+include $(TOP)/configure/RULES_DIRS

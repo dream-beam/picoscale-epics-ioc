@@ -1,37 +1,18 @@
-# RELEASE - Location of external support modules
+# ==============================================================================
+# Default configure/RELEASE template
 #
-# IF YOU MAKE ANY CHANGES to this file you must subsequently
-# do a "gnumake rebuild" in this application's top level
-# directory.
-#
-# The build process does not check dependencies against files
-# that are outside this application, thus you should do a
-# "gnumake rebuild" in the top level directory after EPICS_BASE
-# or any other external module pointed to below is rebuilt.
-#
-# Host- or target-specific settings can be given in files named
-#  RELEASE.$(EPICS_HOST_ARCH).Common
-#  RELEASE.Common.$(T_A)
-#  RELEASE.$(EPICS_HOST_ARCH).$(T_A)
-#
-# This file should ONLY define paths to other support modules,
-# or include statements that pull in similar RELEASE files.
-# Build settings that are NOT module paths should appear in a
-# CONFIG_SITE file.
+# Machine-specific paths are written to configure/RELEASE.local (git-ignored)
+# automatically when you run ./install.sh.
+# ==============================================================================
 
-TEMPLATE_TOP=$(EPICS_BASE)/templates/makeBaseApp/top
+SUPPORT     = /opt/epics/support
+ASYN        = $(SUPPORT)/asyn
+AUTOSAVE    = $(SUPPORT)/autosave
+BUSY        = $(SUPPORT)/busy
+CALC        = $(SUPPORT)/calc
+DEVIOCSTATS = $(SUPPORT)/iocStats
+EPICS_BASE  = /opt/epics/base
 
-SUPPORT=/usr/local/epics/synApps_6_1/support
-
-ASYN= $(SUPPORT)/asyn-R4-36
-#GENSUB= $(SUPPORT)/genSubV1-8
-
-# If using the sequencer, point SNCSEQ at its top directory:
-#SNCSEQ=$(EPICS_BASE)/../modules/soft/seq
-
-# EPICS_BASE usually appears last so other apps can override stuff:
-EPICS_BASE=/usr/local/epics/base
-
-# Set RULES here if you want to take build rules from somewhere
-# other than EPICS_BASE:
-#RULES=/path/to/epics/support/module/rules/x-y
+-include $(TOP)/../RELEASE.local
+-include $(TOP)/../RELEASE.$(EPICS_HOST_ARCH).local
+-include $(TOP)/configure/RELEASE.local

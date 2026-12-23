@@ -1,6 +1,4 @@
-/* picoScaleMain.cpp */
-/* Author:  Marty Kraimer Date:    17MAR2000 */
-
+/* picoscaleMain.cpp */
 #include <stddef.h>
 #include <stdlib.h>
 #include <stddef.h>
@@ -11,13 +9,13 @@
 #include "epicsThread.h"
 #include "iocsh.h"
 
-int main(int argc,char *argv[])
+int main(int argc, char *argv[])
 {
-    if(argc>=2) {    
+    if (argc >= 2) {
         iocsh(argv[1]);
         epicsThreadSleep(.2);
     }
     iocsh(NULL);
     epicsExit(0);
-    return(0);
+    return 0;
 }
